@@ -527,6 +527,65 @@ nav a:hover,
   border: 1px solid var(--line);
 }
 
+.method-notes + .method-notes {
+  margin-top: 1rem;
+}
+
+.method-notes h2 {
+  scroll-margin-top: 1rem;
+}
+
+.method-notes h2:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.method-notes h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.method-notes ol {
+  padding-left: 1.4rem;
+  margin-bottom: 0;
+}
+
+.method-notes table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.method-notes caption {
+  padding-bottom: 0.45rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+.method-notes th,
+.method-notes td {
+  padding: 0.55rem clamp(0.25rem, 1.6vw, 0.75rem);
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.method-notes th:first-child {
+  text-align: left;
+}
+
+.method-notes thead {
+  color: var(--navy);
+  background: var(--teal-light);
+}
+
+.method a {
+  color: var(--teal);
+  text-underline-offset: 0.15em;
+}
+
 .method-notes h2 + p,
 .method-notes p + p,
 .method-notes li + li {

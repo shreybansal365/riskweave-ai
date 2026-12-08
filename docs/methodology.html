@@ -29,25 +29,50 @@
         <section class="landing method">
           <p class="eyebrow">Methodology</p>
           <h1>From signals to a decision</h1>
-          <p>The two investigations use stored outputs from the RiskWeave simulator. The
-            walkthrough presents the captured scores, payment states and earliest-to-latest
-            chronology in the browser.</p>
+          <p>The two investigations show how an analyst reads a decision. A separate
+            <a href="#stress-test">stress test of 48 synthetic payments</a>
+            measures how often the scoring rules recommend intervention.</p>
         </section>
-        <section class="method-notes">
-          <h2>How the simulation works</h2>
+        <section class="method-notes" aria-labelledby="saved-cases">
+          <h2 id="saved-cases">How to read the two cases</h2>
           <ol>
-            <li>The engine groups eligible sign-in events around a payment using customer,
-              account, session and event time.</li>
-            <li>Explainable rules score the two streams independently. A fixed-seed model
-              provides bounded anomaly points based on changes from the synthetic baseline.</li>
-            <li>Documented interactions can contribute additional points. The backend stores
-              the score, recommendation and applicable payment state.</li>
+            <li>The simulator groups a customer’s sign-in and payment activity by account,
+              session and time. Rules give each contributing signal a score.</li>
+            <li>An anomaly model adds a limited number of points for unusual behaviour.
+              Certain combinations of sign-in and payment signals can add further points.</li>
+            <li>Open a linked signal to find its record on the timeline. The score and
+              payment outcome come from the saved decision in <code>baseline-v1</code>.</li>
           </ol>
-          <h2>How to read the results</h2>
-          <p>Dataset <code>baseline-v1</code>. All dates, transactions and events are
-            synthetic. Production evaluation would require representative data, security and
-            regulatory review, model governance, monitoring and integration tests.</p>
-          <p>The walkthrough opens from local files and uses native links and disclosures.</p>
+        </section>
+        <section class="method-notes" aria-labelledby="stress-test">
+          <h2 id="stress-test" tabindex="-1">How the 48-case stress test worked</h2>
+          <p>Each case had unusual activity in both the sign-in and the payment.
+            Before scoring, 24 payments were labelled as authorised and 24
+            as simulated takeovers. This deliberately balanced set tests the difficult
+            situation in which a genuine payment can also look suspicious.</p>
+          <h3>What the extra points changed</h3>
+          <p>Each payment was scored twice using the same sign-in and payment scores.
+            One version included extra points for related signals. The comparison
+            version set those extra points to zero. Both used the same hold threshold.</p>
+          <table>
+            <caption>Payments reaching the hold threshold of 60 out of 100</caption>
+            <thead><tr><th scope="col">Scoring version</th>
+              <th scope="col">Authorised<br>(of 24)</th>
+              <th scope="col">Takeovers<br>(of 24)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Without extra points</th>
+                <td>0</td><td>4</td></tr>
+              <tr><th scope="row">With extra points</th>
+                <td>0</td><td>12</td></tr>
+            </tbody>
+          </table>
+          <h3>What if both versions flag the same number of genuine payments?</h3>
+          <p>Extra points can raise scores for genuine payments too. A second comparison
+            adjusted each version’s cut-off so the same number of authorised payments
+            would trigger a check. Payments with tied scores stayed together. At those
+            cut-offs the extra points gave no consistent gain in detecting takeovers.</p>
+          <p>These counts describe the designed synthetic cases. Estimating how often a bank
+            would interrupt a customer or miss fraud requires representative payment data.</p>
         </section></main>
   <footer class="frame footer">
     <span>Built and maintained by Shrey Bansal.</span>

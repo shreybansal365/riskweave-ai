@@ -1,14 +1,28 @@
 Copyright 2026 Shrey Bansal
 
 RiskWeave AI is built and maintained by Shrey Bansal.
-
 The earlier release was submitted to FinSpark’26 under the registered team CyberForge.
 
-The static site HTML and CSS are distributed under the Apache License 2.0.
-Shrey Bansal retains rights in the portfolio text, screenshots and recording.
-The RiskWeave AI name, logo, wordmark and favicon are reserved.
-Apache License 2.0 Section 6 governs names and marks.
+Site code
+The static site HTML and CSS are distributed under the Apache License 2.0
+in LICENSE. Work already released under that licence retains its grant.
 
+Portfolio material
+You may share the official project link and download, keep and display an
+unmodified copy of the portfolio for personal, educational or hiring review.
+Please keep the credits and notices with that copy.
+
+Shrey Bansal reserves other rights in his original portfolio writing,
+screenshots, walkthrough recording and accompanying media. Seek permission
+to republish those materials in another project or distribute them for other
+purposes. The RiskWeave AI name, logo, wordmark and favicon are reserved.
+You may identify the project by name and link to it.
+
+These portfolio permissions supplement rights already granted for any
+particular material under an earlier licence, GitHub’s terms or applicable
+law. Apache License 2.0 Section 6 addresses names and marks.
+
+Third-party credits
 The bundled Inter font retains its SIL Open Font License 1.1. See
 docs/assets/Inter-OFL.txt for its authors, copyright and licence terms.
 

@@ -7,59 +7,81 @@
 
 <p align="center"><strong>Why did one unusual bank transfer go through while another was held?</strong></p>
 
-RiskWeave AI gives a fraud analyst the sign-in history, payment evidence and reason for a transfer decision in one investigation. A new phone can belong to the right customer. A failed authentication challenge followed by an unusual payment deserves a closer look.
+RiskWeave AI gives fraud analysts a single timeline for a customer’s sign-in and payment. A customer replacing their phone can look suspicious even when the transfer is routine. A failed sign-in check followed by a large transfer to a new payee gives the analyst a different case to investigate.
 
-**Built by Shrey Bansal.** [Explore the two investigations](https://shreybansal365.github.io/riskweave-ai/) · [Watch the narrated walkthrough](https://shreybansal365.github.io/riskweave-ai/walkthrough.html)
+**Built by Shrey Bansal.** The public demo uses two saved, synthetic cases and opens without a sign-in.
 
-[![RiskWeave analyst workspace showing a held ₹4,200 transfer, its risk score of 89, and the sign-in and payment evidence.](media/analyst-workspace.png)](https://shreybansal365.github.io/riskweave-ai/account-takeover.html)
+**[Explore the read-only cases](https://shreybansal365.github.io/riskweave-ai/)** · [Watch the narrated walkthrough](https://shreybansal365.github.io/riskweave-ai/walkthrough.html) · [Architecture and testing](#architecture-and-testing) · [Evaluation](#evaluation)
+
+[![Analyst workspace showing the held ₹4,200 transfer, a risk score of 89, and its sign-in and payment evidence.](media/analyst-workspace.png)](https://shreybansal365.github.io/riskweave-ai/account-takeover.html)
 
 ## Two transfers, two decisions
 
-| | A customer replaces their phone | A simulated account takeover |
-| --- | --- | --- |
-| Payment | ₹750 to a familiar payee | ₹4,200 to a new payee |
-| Evidence | The device is new. The payment fits the customer's history. | A failed authentication challenge and an unusually large transfer are among three pairs of related signals. |
-| Decision | **23 / 100.** Permit the transfer and monitor the account. | **89 / 100.** Hold the transfer and open a critical incident. |
-| Follow the case | [Inspect the monitored payment](https://shreybansal365.github.io/riskweave-ai/legitimate-new-device.html) | [Inspect the held transfer](https://shreybansal365.github.io/riskweave-ai/account-takeover.html) |
+| Synthetic payment | Recorded decision |
+| --- | --- |
+| [₹750 to a familiar payee](https://shreybansal365.github.io/riskweave-ai/legitimate-new-device.html). The customer has replaced their phone. The amount fits their payment history. | **23/100.** Permit the transfer and monitor the account. |
+| [₹4,200 to a new payee](https://shreybansal365.github.io/riskweave-ai/account-takeover.html). A sign-in check failed and the amount is unusually high for this customer. | **89/100.** Hold the transfer and open a critical incident. |
+
+### Follow the evidence behind the hold
+
+At **2:38 p.m.** a multi-factor authentication check failed. A **₹4,200 transfer to a new payee** followed at **3:00 p.m.** RiskWeave links those two records as one of three pairs that contributed to the hold. The analyst can open each record directly from the decision.
+
+<p align="center">
+  <a href="https://shreybansal365.github.io/riskweave-ai/account-takeover.html#timeline">
+    <img src="media/evidence-trail.png" width="640" alt="Selected views of the failed sign-in check at 14:38, the original transfer at 15:00 and the ₹4,200 hold.">
+  </a>
+</p>
+
+These close-ups show the two selected timeline entries, 22 minutes apart. Open the [sign-in record](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-2) or the [original payment](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-9).
 
 ## Watch the investigation
 
-[![Play the 46-second narrated walkthrough of the two transfer decisions.](docs/media/walkthrough-poster.jpg)](https://shreybansal365.github.io/riskweave-ai/walkthrough.html)
+[![Play the 46-second narrated walkthrough of the monitored payment and the held transfer.](docs/media/walkthrough-poster.jpg)](https://shreybansal365.github.io/riskweave-ai/walkthrough.html)
 
-The recording follows both payments from the first sign-in signal to the final action. English captions and a [transcript](media/transcript.md) are available.
+The walkthrough follows both payments from sign-in to decision. English captions and a [text transcript](media/transcript.md) are available.
 
-## Inside the analyst workspace
+### The analyst’s view on a phone
 
-An analyst can move from a decision to its supporting sign-in and payment records, read them in time order, and record a case disposition. A later analyst action has its own timeline entry. On a phone the amount, score and treatment come first.
+The ₹750 case puts the amount, score and recommendation first. An analyst can then inspect the same evidence history on a smaller screen. A later hold or release gets its own timeline entry, preserving the original payment instruction.
 
-<p align="center"><img src="media/analyst-phone.png" width="285" alt="Phone view of the analyst application with the guarded score of 23 and the permitted payment."></p>
+<p align="center"><img src="media/analyst-phone.png" width="285" alt="Phone view of the ₹750 payment. The score is 23 and the transfer is permitted under monitoring."></p>
+
+## Architecture and testing
+
+Python rules identify specific events, such as a failed authentication check. An Isolation Forest model adds a limited number of points when sign-in or payment behaviour departs from the customer’s usual pattern. Related signals can contribute additional points to the decision.
 
 ```mermaid
 flowchart TD
-    A[Sign-in and device events] --> C[Backend risk engine]
-    B[Transfer and customer history] --> C
+    A[Sign-in and device events] --> C[Python risk engine]
+    B[Payment and customer history] --> C
     C --> D[(Decision and evidence in PostgreSQL)]
-    D --> E[React analyst workspace]
-    D --> F[Saved cases for the public demo]
+    D --> E[FastAPI]
+    E --> F[React and TypeScript analyst workspace]
+    D --> G[Two saved cases for the static demo]
 ```
 
-| Component | Engineering detail |
+The backend saves the decision with the records that explain it. The analyst workspace reads that saved decision, so revisiting a case shows what justified the original recommendation. The public demo presents two exported investigations and works offline.
+
+| What was tested | Result in the verified build |
 | --- | --- |
-| **Risk engine** | Python rules score sign-ins and payments independently. A fixed-seed Isolation Forest adds bounded anomaly points. Related signals can add points to the combined decision. |
-| **Decision service** | FastAPI exposes the stored result and its supporting records. PostgreSQL persists both. Replaying the same synthetic scenario returns the same logical case. |
-| **Investigation** | React and TypeScript display the backend decision and an ordered evidence timeline. The analyst can review a case, add a note and track a simulated hold or release. |
-| **Public demo** | Two saved investigations run as static pages with local assets. Anyone can explore them without an account or a running API. |
+| Backend scoring, database writes and case history | 144 tests passed with PostgreSQL |
+| Frontend components and application behaviour | 49 tests passed |
+| Browser workflows | 102 checks passed across Chromium, Firefox and WebKit |
 
 ## Evaluation
 
-In a 48-case stress test, every payment had unusual signals in both domains. Half were authorised and half were simulated takeovers.
+A separate stress test scored 48 synthetic payments. All had unusual sign-in and payment activity. The labels were fixed before scoring.
 
-| Recommendation | Authorised payments | Simulated takeovers |
+| Recommendation | Authorised payments (24) | Simulated takeovers (24) |
 | --- | ---: | ---: |
 | Permit or permit under monitoring | 15 | 10 |
 | Request additional verification | 9 | 2 |
 | Hold for review | 0 | 12 |
 
-At the fixed hold threshold, adding interaction points increased takeover holds from 4 to 12. When the number of authorised payments challenged was held comparable, the advantage varied. Ten takeovers still went through under monitoring. These counts describe the designed synthetic cases. [Read the methodology](https://shreybansal365.github.io/riskweave-ai/methodology.html)
+Including points for related signals moved takeover holds from 4 to 12 at the same hold threshold. Ten takeovers still went through under monitoring. When the two scoring versions flagged comparable numbers of authorised payments, the additional points gave no consistent advantage. [How the 48 cases were tested](https://shreybansal365.github.io/riskweave-ai/methodology.html#stress-test)
 
-The public repository contains the walkthrough, saved case summaries and portfolio media. For an offline visit, open `docs/index.html` from a local copy. [Asset and licence notices](NOTICE)
+## Offline use and permissions
+
+Open `docs/index.html` in a local copy to explore both cases and play the recording offline. You may share the official link or keep an unmodified copy for review, including a hiring review.
+
+The site’s HTML and CSS use Apache 2.0. For permission to republish the original portfolio writing, screenshots or recording, contact Shrey Bansal. The RiskWeave AI name and logo are reserved. [Code licence](LICENSE) · [Asset permissions and credits](NOTICE)
