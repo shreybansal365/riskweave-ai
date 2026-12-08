@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Explore how RiskWeave AI explains two synthetic bank transfer decisions.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; connect-src 'none';
+    base-uri 'none'; form-action 'none'">
+  <title>Investigation showcase | RiskWeave AI</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="./index.html" aria-label="RiskWeave AI home">
+        <img src="./assets/logo.svg" width="174" height="42" alt="RiskWeave AI">
+      </a>
+      <nav aria-label="Showcase">
+        <a href="./index.html" aria-current="page">Cases</a>
+        <a href="./methodology.html">Methodology</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main" tabindex="-1"><section class="landing" aria-labelledby="landing-title">
+          <p class="eyebrow">Banking security · Synthetic case walkthrough</p>
+          <h1 id="landing-title">Two transfers.<br>Two different decisions.</h1>
+          <p>Follow sign-in and payment evidence to see why RiskWeave permits one transfer
+            under monitoring and holds the other.</p>
+        </section>
+        <div class="case-grid"><a class="case-card guarded" href="./legitimate-new-device.html">
+          <div class="card-head">
+            <span class="status guarded">Permitted</span>
+            <span class="card-score">23<small> / 100</small></span>
+          </div>
+          <h2>Legitimate new device</h2>
+          <p>A new device draws attention. The payment still fits the customer's usual behaviour.</p>
+          <span class="card-link">Open investigation <span aria-hidden="true">→</span></span>
+        </a><a class="case-card critical" href="./account-takeover.html">
+          <div class="card-head">
+            <span class="status critical">Held</span>
+            <span class="card-score">89<small> / 100</small></span>
+          </div>
+          <h2>Account takeover</h2>
+          <p>Suspicious sign-in signals coincide with an unusual payment to a new beneficiary.</p>
+          <span class="card-link">Open investigation <span aria-hidden="true">→</span></span>
+        </a></div>
+        <p class="landing-note">Each case uses a saved decision from the deterministic simulator.
+          Open either case or <a href="./walkthrough.html">watch the narrated walkthrough</a>.</p></main>
+  <footer class="frame footer">
+    <span>Built and maintained by Shrey Bansal.</span>
+    <span>Read-only walkthrough · Synthetic data</span>
+  </footer>
+</body>
+</html>

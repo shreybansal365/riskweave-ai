@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Explore how RiskWeave AI explains two synthetic bank transfer decisions.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; connect-src 'none';
+    base-uri 'none'; form-action 'none'">
+  <title>Legitimate new device | RiskWeave AI</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="./index.html" aria-label="RiskWeave AI home">
+        <img src="./assets/logo.svg" width="174" height="42" alt="RiskWeave AI">
+      </a>
+      <nav aria-label="Showcase">
+        <a href="./index.html" aria-current="page">Cases</a>
+        <a href="./methodology.html">Methodology</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main" tabindex="-1"><div class="case-nav">
+          <a href="./index.html">← All cases</a>
+          <a href="./account-takeover.html">Account takeover →</a>
+        </div>
+        <section class="case-hero guarded" aria-labelledby="case">
+          <div>
+            <p class="eyebrow">Synthetic investigation</p>
+            <h1 id="case">Legitimate new device</h1>
+            <p>A new device draws attention. The payment still fits the customer's usual behaviour.</p>
+          </div>
+          <div class="decision-score">
+      <span>Fused risk score</span>
+      <strong>23<small> / 100</small></strong>
+      <span class="status guarded">Guarded</span>
+    </div>
+        </section>
+        <section class="outcome" aria-labelledby="outcome">
+          <div>
+            <p class="eyebrow">Payment outcome</p>
+            <h2 id="outcome">₹750 <span>Permitted</span></h2>
+            <p class="recommendation">Allow and monitor</p>
+          </div>
+          <p>Permit the transaction and retain the incident for monitoring; no hold or step-up is required.</p>
+        </section>
+        <section class="evidence" aria-labelledby="evidence">
+          <header class="section-title">
+            <h2 id="evidence">Evidence behind the decision</h2>
+          </header>
+          <div class="streams">
+            <section class="stream cyber">
+      <h3>Sign-in evidence <span class="stream-score">40</span></h3>
+      <ul><li><span>New device</span><strong>+12</strong></li><li><span>Session behaviour deviation</span><strong>+10</strong></li><li><span>First-seen fingerprint</span><strong>+8</strong></li><li><span>Untrusted device posture</span><strong>+6</strong></li><li><span>Unusual login time</span><strong>+4</strong></li></ul>
+    </section>
+            <section class="stream payment">
+      <h3>Payment evidence <span class="stream-score">10</span></h3>
+      <ul><li><span>Ordinary transaction exposure</span><strong>+10</strong></li></ul>
+    </section>
+          </div>
+          <div class="interactions">
+            <div class="interactions-head">
+              <h3>Cross-domain interactions</h3><span>+0 points</span>
+            </div>
+            <p>No pair of sign-in and payment signals added points to this decision.</p>
+          </div>
+          <details>
+            <summary>View score breakdown</summary>
+            <dl class="score-breakdown">
+              <div><dt>Weighted sign-in term</dt><dd>18.00</dd></div>
+              <div><dt>Weighted payment term</dt><dd>4.50</dd></div>
+              <div><dt>Interaction bonus</dt><dd>0</dd></div>
+              <div><dt>Before rounding</dt><dd>22.50</dd></div>
+              <div><dt>Decision score</dt><dd>23</dd></div>
+            </dl>
+          </details>
+        </section>
+        <section class="timeline" aria-labelledby="timeline">
+          <div class="section-title">
+            <h2 id="timeline">Evidence timeline</h2>
+            <p>Payment date 14 July 2026
+              · India Standard Time</p>
+          </div>
+          <ol><li id="record-1" tabindex="-1">
+          <time datetime="2026-05-01T09:00:00+00:00">01 May 2026, 14:30:00</time>
+          <span>Beneficiary available</span>
+        </li><li id="record-2" tabindex="-1">
+          <time datetime="2026-07-14T08:55:00+00:00">14:25:00</time>
+          <span>New device</span>
+        </li><li id="record-3" tabindex="-1">
+          <time datetime="2026-07-14T09:00:00+00:00">14:30:00</time>
+          <span>Unusual sign-in time</span>
+        </li><li id="record-4" tabindex="-1">
+          <time datetime="2026-07-14T09:05:00+00:00">14:35:00</time>
+          <span>MFA challenge completed</span>
+        </li><li id="record-5" tabindex="-1">
+          <time datetime="2026-07-14T09:15:00+00:00">14:45:00</time>
+          <span>Contextual decision recorded</span>
+        </li><li id="record-6" tabindex="-1">
+          <time datetime="2026-07-14T09:15:00+00:00">14:45:00</time>
+          <span>Transaction initiated</span>
+        </li></ol>
+        </section></main>
+  <footer class="frame footer">
+    <span>Built and maintained by Shrey Bansal.</span>
+    <span>Read-only walkthrough · Synthetic data</span>
+  </footer>
+</body>
+</html>

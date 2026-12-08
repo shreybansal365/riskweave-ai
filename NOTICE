@@ -1,0 +1,17 @@
+Copyright 2026 Shrey Bansal
+
+RiskWeave AI is built and maintained by Shrey Bansal.
+
+The earlier release was submitted to FinSpark’26 under the registered team CyberForge.
+
+The static site HTML and CSS are distributed under the Apache License 2.0.
+Shrey Bansal retains rights in the portfolio text, screenshots and recording.
+The RiskWeave AI name, logo, wordmark and favicon are reserved.
+Apache License 2.0 Section 6 governs names and marks.
+
+The bundled Inter font retains its SIL Open Font License 1.1. See
+docs/assets/Inter-OFL.txt for its authors, copyright and licence terms.
+
+Narration was synthesised locally with Piper using the en_US-ljspeech-medium voice.
+Voice model: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+Training recordings: public-domain LJ Speech dataset, https://keithito.com/LJ-Speech-Dataset/.

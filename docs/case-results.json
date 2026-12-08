@@ -1,0 +1,33 @@
+{
+  "dataset": "baseline-v1",
+  "cases": [
+    {
+      "case": "legitimate_new_device",
+      "transaction_status": "permitted",
+      "amount_minor": 75000,
+      "currency": "INR",
+      "recorded_at": "2026-07-14T09:15:00+00:00",
+      "severity": "guarded",
+      "recommended_action": "allow_and_monitor",
+      "cyber_score": 40,
+      "transaction_score": 10,
+      "correlation_bonus": 0,
+      "raw_fused_score": "22.50",
+      "fused_score": 23
+    },
+    {
+      "case": "account_takeover",
+      "transaction_status": "held",
+      "amount_minor": 420000,
+      "currency": "INR",
+      "recorded_at": "2026-07-14T09:30:00+00:00",
+      "severity": "critical",
+      "recommended_action": "hold_and_open_critical_incident",
+      "cyber_score": 78,
+      "transaction_score": 79,
+      "correlation_bonus": 18,
+      "raw_fused_score": "88.65",
+      "fused_score": 89
+    }
+  ]
+}

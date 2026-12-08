@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Explore how RiskWeave AI explains two synthetic bank transfer decisions.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'none'; connect-src 'none';
+    base-uri 'none'; form-action 'none'">
+  <title>Methodology | RiskWeave AI</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="./index.html" aria-label="RiskWeave AI home">
+        <img src="./assets/logo.svg" width="174" height="42" alt="RiskWeave AI">
+      </a>
+      <nav aria-label="Showcase">
+        <a href="./index.html">Cases</a>
+        <a href="./methodology.html" aria-current="page">Methodology</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="main" tabindex="-1"><div class="case-nav"><a href="./index.html">← All cases</a></div>
+        <section class="landing method">
+          <p class="eyebrow">Methodology</p>
+          <h1>From signals to a decision</h1>
+          <p>The two investigations use stored outputs from the RiskWeave simulator. The
+            walkthrough presents the captured scores, payment states and earliest-to-latest
+            chronology in the browser.</p>
+        </section>
+        <section class="method-notes">
+          <h2>How the simulation works</h2>
+          <ol>
+            <li>The engine groups eligible sign-in events around a payment using customer,
+              account, session and event time.</li>
+            <li>Explainable rules score the two streams independently. A fixed-seed model
+              provides bounded anomaly points based on changes from the synthetic baseline.</li>
+            <li>Documented interactions can contribute additional points. The backend stores
+              the score, recommendation and applicable payment state.</li>
+          </ol>
+          <h2>How to read the results</h2>
+          <p>Dataset <code>baseline-v1</code>. All dates, transactions and events are
+            synthetic. Production evaluation would require representative data, security and
+            regulatory review, model governance, monitoring and integration tests.</p>
+          <p>The walkthrough opens from local files and uses native links and disclosures.</p>
+        </section></main>
+  <footer class="frame footer">
+    <span>Built and maintained by Shrey Bansal.</span>
+    <span>Read-only walkthrough · Synthetic data</span>
+  </footer>
+</body>
+</html>
