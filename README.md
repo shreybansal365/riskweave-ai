@@ -50,24 +50,9 @@ The ₹750 case puts the amount, score and recommendation first. An analyst can 
 
 Python rules identify specific events, such as a failed authentication check. An Isolation Forest model adds a limited number of points when sign-in or payment behaviour departs from the customer’s usual pattern. Related signals can contribute additional points to the decision.
 
-```mermaid
-flowchart TD
-    accTitle: How a payment becomes an investigation
-    accDescr: Sign-in and payment activity feed the Python risk engine. PostgreSQL stores the decision and its evidence. The analyst workspace and the static demo both read saved results.
-    A[Sign-in and device events] --> C[Python risk engine]
-    B[Payments and account history] --> C
-    C --> D[(PostgreSQL<br/>Decision and evidence)]
-    D --> E[Analyst workspace]
-    D --> F[Read-only case demo]
-    classDef input fill:#e9f5f2,stroke:#387b74,color:#123e38
-    classDef engine fill:#11263c,stroke:#11263c,color:#ffffff
-    classDef stored fill:#f4f6f8,stroke:#526176,color:#18293d
-    classDef output fill:#fbf1df,stroke:#9a762e,color:#503e19
-    class A,B input
-    class C engine
-    class D stored
-    class E,F output
-```
+<p align="center">
+  <img src="media/investigation-flow.svg" width="520" alt="Sign-in events and payment history feed the Python risk engine. PostgreSQL saves the decision and its evidence. FastAPI serves the analyst workspace, and a static export supplies the read-only demo.">
+</p>
 
 The backend saves the decision with the records that explain it. FastAPI serves that record to the React and TypeScript analyst workspace, so revisiting a case shows what justified the original recommendation. The public demo presents two exported investigations and works offline.
 

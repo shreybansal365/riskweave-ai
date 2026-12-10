@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="356" viewBox="0 0 520 356" role="img" aria-labelledby="title description">
+  <title id="title">How a payment becomes an investigation</title>
+  <desc id="description">Sign-in and device events and payment history feed the Python risk engine. PostgreSQL stores each decision and its supporting records. The analyst workspace receives the saved decision through FastAPI. The read-only demo uses a static export of two cases.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto">
+      <path class="arrow" d="M0 0 10 5 0 10Z"/>
+    </marker>
+    <style>
+      .line { fill: none; stroke: #536673; stroke-width: 2.5; stroke-linejoin: round; marker-end: url(#arrow); }
+      .arrow { fill: #536673; }
+      .input { fill: #e9f5f2; stroke: #468178; }
+      .engine { fill: #11263c; stroke: #52697c; }
+      .stored { fill: #f3f5f7; stroke: #728090; }
+      .output { fill: #fbf1df; stroke: #a17c3b; }
+      .input-text { fill: #123e38; }
+      .engine-text { fill: #ffffff; }
+      .stored-text { fill: #18293d; }
+      .output-text { fill: #493716; }
+      @media (prefers-color-scheme: dark) {
+        .line { stroke: #9eabb7; }
+        .arrow { fill: #9eabb7; }
+        .input { fill: #163b37; stroke: #629c93; }
+        .engine { fill: #223b54; stroke: #7892ac; }
+        .stored { fill: #202d3b; stroke: #8493a2; }
+        .output { fill: #3a3020; stroke: #ae8f53; }
+        .input-text { fill: #e0f4ed; }
+        .stored-text { fill: #e7edf4; }
+        .output-text { fill: #f5e8cd; }
+      }
+    </style>
+  </defs>
+  <g aria-hidden="true">
+    <path class="line" d="M129 68V83H200V101"/>
+    <path class="line" d="M391 68V83H320V101"/>
+    <path class="line" d="M260 150V182"/>
+    <path class="line" d="M260 247V265H129V284"/>
+    <path class="line" d="M260 247V265H391V284"/>
+    <g stroke-width="1.5">
+      <rect class="input" x="6" y="6" width="246" height="62" rx="4"/>
+      <rect class="input" x="268" y="6" width="246" height="62" rx="4"/>
+      <rect class="engine" x="111" y="103" width="298" height="46" rx="4"/>
+      <rect class="stored" x="88" y="185" width="344" height="62" rx="4"/>
+      <rect class="output" x="6" y="287" width="246" height="62" rx="4"/>
+      <rect class="output" x="268" y="287" width="246" height="62" rx="4"/>
+    </g>
+    <g text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="600">
+      <text class="input-text" x="129" y="32">Sign-in and<tspan x="129" y="57">device events</tspan></text>
+      <text class="input-text" x="391" y="32">Payments and<tspan x="391" y="57">account history</tspan></text>
+      <text class="engine-text" x="260" y="134">Python risk engine</text>
+      <text class="stored-text" x="260" y="211">PostgreSQL<tspan x="260" y="236" font-size="21" font-weight="400">Decision and supporting records</tspan></text>
+      <text class="output-text" x="129" y="313">Analyst workspace<tspan x="129" y="338" font-size="21" font-weight="400">via FastAPI</tspan></text>
+      <text class="output-text" x="391" y="313">Read-only demo<tspan x="391" y="338" font-size="21" font-weight="400">from a static export</tspan></text>
+    </g>
+  </g>
+</svg>
