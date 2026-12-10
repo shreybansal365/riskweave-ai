@@ -9,7 +9,7 @@
 
 RiskWeave AI gives fraud analysts a single timeline for a customer’s sign-in and payment. A customer replacing their phone can look suspicious even when the transfer is routine. A failed sign-in check followed by a large transfer to a new payee gives the analyst a different case to investigate.
 
-**Built by Shrey Bansal.** The public demo uses two saved, synthetic cases and opens without a sign-in.
+**Built and maintained by Shrey Bansal.** The public demo uses two saved, synthetic cases and opens without a sign-in.
 
 **[Explore the read-only cases](https://shreybansal365.github.io/riskweave-ai/)** · [Watch the narrated walkthrough](https://shreybansal365.github.io/riskweave-ai/walkthrough.html) · [Architecture and testing](#architecture-and-testing) · [Evaluation](#evaluation)
 
@@ -24,7 +24,7 @@ RiskWeave AI gives fraud analysts a single timeline for a customer’s sign-in a
 
 ### Follow the evidence behind the hold
 
-At **2:38 p.m.** a multi-factor authentication check failed. A **₹4,200 transfer to a new payee** followed at **3:00 p.m.** RiskWeave links those two records as one of three pairs that contributed to the hold. The analyst can open each record directly from the decision.
+At **2:38 p.m. India Standard Time**, a multi-factor authentication check failed. A **₹4,200 transfer to a new payee** followed at **3:00 p.m.** RiskWeave links those two records as one of three pairs that contributed to the hold. The analyst can open each record directly from the decision.
 
 <p align="center">
   <a href="https://shreybansal365.github.io/riskweave-ai/account-takeover.html#timeline">
@@ -54,7 +54,7 @@ Python rules identify specific events, such as a failed authentication check. An
   <img src="media/investigation-flow.svg" width="520" alt="Sign-in events and payment history feed the Python risk engine. PostgreSQL saves the decision and its evidence. FastAPI serves the analyst workspace, and a static export supplies the read-only demo.">
 </p>
 
-The backend saves the decision with the records that explain it. FastAPI serves that record to the React and TypeScript analyst workspace, so revisiting a case shows what justified the original recommendation. The public demo presents two exported investigations and works offline.
+The backend saves the decision with the records that explain it. FastAPI serves that record to the React and TypeScript analyst workspace, so revisiting a case shows what justified the original recommendation. The scoring engine runs in the private application. This repository contains the two exported investigations, their screenshots and the narrated walkthrough.
 
 | What was tested | Result in the verified build |
 | --- | --- |
@@ -78,4 +78,6 @@ Including points for related signals moved takeover holds from 4 to 12 at the sa
 
 Open `docs/index.html` in a local copy to explore both cases and play the recording offline. You may share the official link or keep an unmodified copy for review, including a hiring review.
 
-The site’s HTML and CSS use Apache 2.0. For permission to republish the original portfolio writing, screenshots or recording, contact Shrey Bansal. The RiskWeave AI name and logo are reserved. [Code licence](LICENSE) · [Asset permissions and credits](NOTICE)
+The site’s HTML and CSS use Apache 2.0. For permission to republish the original portfolio writing, screenshots or recording, contact Shrey Bansal. The RiskWeave AI name and logo are reserved.
+
+[Code licence](LICENSE) · [Asset permissions and credits](NOTICE) · [Report a security issue](SECURITY.md)
