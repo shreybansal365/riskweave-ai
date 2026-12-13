@@ -21,6 +21,7 @@
       </a>
       <nav aria-label="Showcase">
         <a href="./index.html" aria-current="location">Cases</a>
+        <a href="./walkthrough.html">Walkthrough</a>
         <a href="./methodology.html">Methodology</a>
       </nav>
     </div>
@@ -33,7 +34,7 @@
           <div>
             <p class="eyebrow">Synthetic investigation</p>
             <h1 id="case">Legitimate new device</h1>
-            <p>A new device draws attention. The payment still fits the customer's usual behaviour.</p>
+            <p>The customer signs in from a new phone and pays someone they have paid before.</p>
           </div>
           <div class="decision-score">
       <span>Fused risk score</span>
@@ -47,11 +48,12 @@
             <h2 id="outcome">₹750 <span>Permitted</span></h2>
             <p class="recommendation">Allow and monitor</p>
           </div>
-          <p>Permit the transaction and retain the incident for monitoring; no hold or step-up is required.</p>
+          <p>The customer completed the sign-in check. The amount matched their usual spending, so the new device alone did not justify interrupting the payment.</p>
         </section>
         <section class="evidence" aria-labelledby="evidence">
           <header class="section-title">
-            <h2 id="evidence">Evidence behind the decision</h2>
+            <h2 id="evidence" tabindex="-1">Evidence behind the decision</h2>
+            <p><a href="#timeline">Jump to the timeline</a></p>
           </header>
           <div class="streams">
             <section class="stream cyber">
@@ -82,7 +84,7 @@
         </section>
         <section class="timeline" aria-labelledby="timeline">
           <div class="section-title">
-            <h2 id="timeline">Evidence timeline</h2>
+            <h2 id="timeline" tabindex="-1">Evidence timeline</h2>
             <p>Payment date 14 July 2026
               · India Standard Time</p>
           </div>
@@ -98,14 +100,18 @@
         </li><li id="record-4" tabindex="-1">
           <time datetime="2026-07-14T09:05:00+00:00">14:35:00</time>
           <span>MFA challenge completed</span>
-        </li><li id="record-5" tabindex="-1">
-          <time datetime="2026-07-14T09:15:00+00:00">14:45:00</time>
-          <span>Contextual decision recorded</span>
         </li><li id="record-6" tabindex="-1">
           <time datetime="2026-07-14T09:15:00+00:00">14:45:00</time>
-          <span>Transaction initiated</span>
+          <span>₹750 transfer initiated</span>
+        </li><li id="record-5" tabindex="-1">
+          <time datetime="2026-07-14T09:15:00+00:00">14:45:00</time>
+          <span>Decision recorded · Allow and monitor</span>
         </li></ol>
-        </section></main>
+        </section>
+        <div class="case-nav comparison">
+          <a href="#evidence">↑ Back to evidence</a>
+          <a href="./account-takeover.html">Compare with Account takeover →</a>
+        </div></main>
   <footer class="frame footer">
     <span>Built and maintained by Shrey Bansal.</span>
     <span>Read-only walkthrough · Synthetic data</span>

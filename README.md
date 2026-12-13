@@ -7,7 +7,7 @@
 
 <p align="center"><strong>Why did one unusual bank transfer go through while another was held?</strong></p>
 
-RiskWeave AI gives fraud analysts a single timeline for a customer’s sign-in and payment. A customer replacing their phone can look suspicious even when the transfer is routine. A failed sign-in check followed by a large transfer to a new payee gives the analyst a different case to investigate.
+RiskWeave AI helps fraud analysts decide when an unusual sign-in warrants interrupting a bank transfer. Both cases start with a new device. Follow the sign-in checks, payee history and amounts to see why the two payments receive different treatment.
 
 **Built and maintained by Shrey Bansal.** The public demo uses two saved, synthetic cases and opens without a sign-in.
 
@@ -19,12 +19,12 @@ RiskWeave AI gives fraud analysts a single timeline for a customer’s sign-in a
 
 | Synthetic payment | Recorded decision |
 | --- | --- |
-| [₹750 to a familiar payee](https://shreybansal365.github.io/riskweave-ai/legitimate-new-device.html). The customer has replaced their phone. The amount fits their payment history. | **23/100.** Permit the transfer and monitor the account. |
+| [₹750 to a familiar payee](https://shreybansal365.github.io/riskweave-ai/legitimate-new-device.html). The customer completes the sign-in check on a replacement phone. The amount fits their history. | **23/100.** Permit the transfer and monitor the account. |
 | [₹4,200 to a new payee](https://shreybansal365.github.io/riskweave-ai/account-takeover.html). A sign-in check failed and the amount is unusually high for this customer. | **89/100.** Hold the transfer and open a critical incident. |
 
 ### Follow the evidence behind the hold
 
-At **2:38 p.m. India Standard Time**, a multi-factor authentication check failed. A **₹4,200 transfer to a new payee** followed at **3:00 p.m.** RiskWeave links those two records as one of three pairs that contributed to the hold. The analyst can open each record directly from the decision.
+At **2:38 p.m. India Standard Time**, a multi-factor authentication check failed. A **₹4,200 transfer to a new payee** followed at **3:00 p.m.** The amount was at least five times the customer’s median payment. Together, the failed check and the amount contributed six points to the score.
 
 <p align="center">
   <a href="https://shreybansal365.github.io/riskweave-ai/account-takeover.html#timeline">
@@ -32,7 +32,7 @@ At **2:38 p.m. India Standard Time**, a multi-factor authentication check failed
   </a>
 </p>
 
-These close-ups show the two selected timeline entries, 22 minutes apart. Open the [sign-in record](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-2) or the [original payment](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-9).
+Open the [failed check](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-2) or the [original payment](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-9) on the timeline. Choose **Back to evidence**, then **View score breakdown** to see how all three pairs contributed 18 points. The score is a risk index. It does not measure the probability of fraud.
 
 ## Watch the investigation
 
@@ -54,13 +54,15 @@ Python rules identify specific events, such as a failed authentication check. An
   <img src="media/investigation-flow.svg" width="520" alt="Sign-in events and payment history feed the Python risk engine. PostgreSQL saves the decision and its evidence. FastAPI serves the analyst workspace, and a static export supplies the read-only demo.">
 </p>
 
-The backend saves the decision with the records that explain it. FastAPI serves that record to the React and TypeScript analyst workspace, so revisiting a case shows what justified the original recommendation. The scoring engine runs in the private application. This repository contains the two exported investigations, their screenshots and the narrated walkthrough.
+**Analyst workspace.** PostgreSQL stores each decision with its supporting records. FastAPI serves the original recommendation and subsequent analyst actions to the React and TypeScript workspace. An analyst can find a case by its displayed reference, inspect the transfer and see whether a later review changed the payment status.
+
+**Public walkthrough.** This repository contains two exported investigations, screenshots and the narrated walkthrough. Both the hosted and offline versions read saved results. The scoring engine and writable case management stay in the private application.
 
 | What was tested | Result in the verified build |
 | --- | --- |
-| Backend scoring, database writes and case history | 144 tests passed with PostgreSQL |
-| Frontend components and application behaviour | 49 tests passed |
-| Browser workflows | 102 checks passed across Chromium, Firefox and WebKit |
+| Backend scoring, database writes and case history | 145 tests passed with PostgreSQL |
+| Frontend components, application behaviour and build configuration | 57 tests passed |
+| Browser workflows | 111 checks passed across Chromium, Firefox and WebKit |
 
 ## Evaluation
 
@@ -72,7 +74,7 @@ A separate stress test scored 48 synthetic payments. All had unusual sign-in and
 | Request additional verification | 9 | 2 |
 | Hold for review | 0 | 12 |
 
-Including points for related signals moved takeover holds from 4 to 12 at the same hold threshold. Ten takeovers still went through under monitoring. When the two scoring versions flagged comparable numbers of authorised payments, the additional points gave no consistent advantage. [How the 48 cases were tested](https://shreybansal365.github.io/riskweave-ai/methodology.html#stress-test)
+At a fixed hold threshold, including points for related signals increased simulated takeover holds from 4 to 12. Ten takeovers still went through under monitoring. When both versions flagged comparable numbers of authorised payments, the extra points gave no consistent advantage. These results describe the [48 designed cases](https://shreybansal365.github.io/riskweave-ai/methodology.html#stress-test) and do not establish performance on real bank transfers.
 
 ## Offline use and permissions
 

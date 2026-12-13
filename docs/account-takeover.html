@@ -21,6 +21,7 @@
       </a>
       <nav aria-label="Showcase">
         <a href="./index.html" aria-current="location">Cases</a>
+        <a href="./walkthrough.html">Walkthrough</a>
         <a href="./methodology.html">Methodology</a>
       </nav>
     </div>
@@ -33,7 +34,7 @@
           <div>
             <p class="eyebrow">Synthetic investigation</p>
             <h1 id="case">Account takeover</h1>
-            <p>Suspicious sign-in signals coincide with an unusual payment to a new beneficiary.</p>
+            <p>A failed sign-in check precedes an unusually large transfer to a new payee.</p>
           </div>
           <div class="decision-score">
       <span>Fused risk score</span>
@@ -47,11 +48,12 @@
             <h2 id="outcome">₹4,200 <span>Held</span></h2>
             <p class="recommendation">Hold and open a critical incident</p>
           </div>
-          <p>Hold the transaction and open a critical incident for immediate analyst investigation.</p>
+          <p>The transfer came 22 minutes after a failed multi-factor authentication (MFA) check. The amount was at least five times the customer’s median payment.</p>
         </section>
         <section class="evidence" aria-labelledby="evidence">
           <header class="section-title">
-            <h2 id="evidence">Evidence behind the decision</h2>
+            <h2 id="evidence" tabindex="-1">Evidence behind the decision</h2>
+            <p><a href="#timeline">Jump to the timeline</a></p>
           </header>
           <div class="streams">
             <section class="stream cyber">
@@ -85,7 +87,7 @@
         </section>
         <section class="timeline" aria-labelledby="timeline">
           <div class="section-title">
-            <h2 id="timeline">Evidence timeline</h2>
+            <h2 id="timeline" tabindex="-1">Evidence timeline</h2>
             <p>Payment date 14 July 2026
               · India Standard Time</p>
           </div>
@@ -110,14 +112,18 @@
         </li><li id="record-7" tabindex="-1">
           <time datetime="2026-07-14T09:25:00+00:00">14:55:00</time>
           <span>Beneficiary available</span>
-        </li><li id="record-8" tabindex="-1">
-          <time datetime="2026-07-14T09:30:00+00:00">15:00:00</time>
-          <span>Contextual decision recorded</span>
         </li><li id="record-9" tabindex="-1">
           <time datetime="2026-07-14T09:30:00+00:00">15:00:00</time>
-          <span>Transaction initiated</span>
+          <span>₹4,200 transfer initiated</span>
+        </li><li id="record-8" tabindex="-1">
+          <time datetime="2026-07-14T09:30:00+00:00">15:00:00</time>
+          <span>Decision recorded · Hold and open a critical incident</span>
         </li></ol>
-        </section></main>
+        </section>
+        <div class="case-nav comparison">
+          <a href="#evidence">↑ Back to evidence</a>
+          <a href="./legitimate-new-device.html">Compare with Legitimate new device →</a>
+        </div></main>
   <footer class="frame footer">
     <span>Built and maintained by Shrey Bansal.</span>
     <span>Read-only walkthrough · Synthetic data</span>
