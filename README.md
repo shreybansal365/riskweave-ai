@@ -24,15 +24,18 @@ RiskWeave AI helps fraud analysts decide when an unusual sign-in warrants interr
 
 ### Follow the evidence behind the hold
 
-At **2:38 p.m. India Standard Time**, a multi-factor authentication check failed. A **₹4,200 transfer to a new payee** followed at **3:00 p.m.** The amount was at least five times the customer’s median payment. Together, the failed check and the amount contributed six points to the score.
+A multi-factor authentication (MFA) check failed at **14:38 India Standard Time**. A ₹4,200 transfer request followed **22 minutes later**. The amount was at least five times the customer’s median payment. Pairing the failed check with that unusually high amount added **6 points** to the risk score.
 
 <p align="center">
-  <a href="https://shreybansal365.github.io/riskweave-ai/account-takeover.html#timeline">
-    <img src="media/evidence-trail.png" width="640" alt="Selected views of the failed sign-in check at 14:38, the original transfer at 15:00 and the ₹4,200 hold.">
+  <a href="https://shreybansal365.github.io/riskweave-ai/account-takeover.html#evidence">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/evidence-trail.png">
+      <img src="media/evidence-trail.gif" width="640" alt="Explore the held ₹4,200 transfer. A failed check at 14:38 and the payment at 15:00 form one of three evidence pairs that added 18 points to the final score of 89.">
+    </picture>
   </a>
 </p>
 
-Open the [failed check](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-2) or the [original payment](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-9) on the timeline. Choose **Back to evidence**, then **View score breakdown** to see how all three pairs contributed 18 points. The score is a risk index. It does not measure the probability of fraud.
+Open the [failed check at 14:38](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-2) or the [transfer at 15:00](https://shreybansal365.github.io/riskweave-ai/account-takeover.html#record-9). Choose **Back to evidence**, then **View score breakdown**. The three pairs added **18 points** in total, bringing the score to **89/100** after rounding. The score is a risk index. It does not measure the probability of fraud.
 
 ## Watch the investigation
 
@@ -56,7 +59,7 @@ Python rules identify specific events, such as a failed authentication check. An
 
 **Analyst workspace.** PostgreSQL stores each decision with its supporting records. FastAPI serves the original recommendation and subsequent analyst actions to the React and TypeScript workspace. An analyst can find a case by its displayed reference, inspect the transfer and see whether a later review changed the payment status.
 
-**Public walkthrough.** This repository contains two exported investigations, screenshots and the narrated walkthrough. Both the hosted and offline versions read saved results. The scoring engine and writable case management stay in the private application.
+**Public walkthrough.** This repository contains two exported investigations, screenshots, a short animation and the narrated walkthrough. Both the hosted and offline versions read saved results. The scoring engine and writable case management stay in the private application.
 
 | What was tested | Result in the verified build |
 | --- | --- |
@@ -80,6 +83,6 @@ At a fixed hold threshold, including points for related signals increased simula
 
 Open `docs/index.html` in a local copy to explore both cases and play the recording offline. You may share the official link or keep an unmodified copy for review, including a hiring review.
 
-The site’s HTML and CSS use Apache 2.0. For permission to republish the original portfolio writing, screenshots or recording, contact Shrey Bansal. The RiskWeave AI name and logo are reserved.
+The site’s HTML and CSS use Apache 2.0. For permission to republish the original portfolio writing, screenshots, animation or recording, contact Shrey Bansal. The RiskWeave AI name and logo are reserved.
 
 [Code licence](LICENSE) · [Asset permissions and credits](NOTICE) · [Report a security issue](SECURITY.md)
