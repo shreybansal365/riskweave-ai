@@ -737,8 +737,20 @@ nav a:hover,
 .film video {
   display: block;
   width: 100%;
-  aspect-ratio: 16/10;
+  aspect-ratio: 16/9;
   background: #0a1b2d;
+}
+.film-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+  margin-block-start: 0.75rem;
+}
+.film-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
 }
 .film h2 {
   margin-top: 1.6rem;

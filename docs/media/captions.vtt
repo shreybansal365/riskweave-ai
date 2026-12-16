@@ -1,19 +1,67 @@
 WEBVTT
 
-00:00:00.120 --> 00:00:06.428
-Two bank transfers look unusual. One goes through and one is held. What makes the difference?
+00:00:00.480 --> 00:00:03.330
+Both payments start with
+a sign-in from a new device.
 
-00:00:07.120 --> 00:00:14.125
-In the first case, a customer signs in on a new phone and sends seven hundred and fifty rupees to a familiar payee.
+00:00:03.650 --> 00:00:06.050
+So why does RiskWeave hold
+just one of them?
 
-00:00:16.120 --> 00:00:22.435
-The payment fits the customer’s history. The score is twenty-three, and the transfer goes through under monitoring.
+00:00:06.650 --> 00:00:10.100 line:4%
+Let’s start with the payment for ₹750.
 
-00:00:23.120 --> 00:00:30.099
-In the second case, a failed sign-in challenge precedes a transfer of four thousand two hundred rupees to a new payee.
+00:00:10.550 --> 00:00:14.300
+The customer’s on a new phone,
+but they’ve paid this person before.
 
-00:00:32.120 --> 00:00:38.882
-Three evidence pairs add eighteen points. The score reaches eighty-nine, and the transfer is held for review.
+00:00:14.540 --> 00:00:16.390
+The amount looks familiar, too.
 
-00:00:40.120 --> 00:00:42.851
-Open either case to follow the evidence yourself.
+00:00:16.930 --> 00:00:20.460
+And here on the timeline,
+the customer passed the sign-in check.
+
+00:00:21.350 --> 00:00:25.590
+The risk score is 23. The transfer
+goes through under monitoring.
+
+00:00:26.320 --> 00:00:28.000
+Now look at the second case.
+
+00:00:28.600 --> 00:00:33.430
+₹4,200, to someone the customer
+has never paid before.
+
+00:00:33.770 --> 00:00:36.320
+That’s at least five times
+their median payment.
+
+00:00:36.990 --> 00:00:40.970
+What raised the alarm? Let’s open
+the failed authentication check.
+
+00:00:41.650 --> 00:00:44.160
+At 2:38 p.m., a sign-in check failed.
+
+00:00:44.800 --> 00:00:47.730 line:4%
+Just twenty-two minutes later,
+the transfer began.
+
+00:00:48.950 --> 00:00:53.340
+That failed check, paired with the
+unusually large amount, adds six points.
+
+00:00:53.780 --> 00:00:56.100 line:4%
+Together, all three pairs add eighteen.
+
+00:00:56.700 --> 00:00:59.490
+That brings the score to 89 out of 100.
+
+00:01:00.180 --> 00:01:04.030
+RiskWeave holds the transfer
+and opens a critical incident.
+
+00:01:05.060 --> 00:01:08.020
+Open either case to trace
+the decision yourself.

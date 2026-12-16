@@ -36,9 +36,9 @@ Open the [failed check](https://shreybansal365.github.io/riskweave-ai/account-ta
 
 ## Watch the investigation
 
-[![Play the 46-second narrated walkthrough of the monitored payment and the held transfer.](docs/media/walkthrough-poster.jpg)](https://shreybansal365.github.io/riskweave-ai/walkthrough.html)
+[![Play the 70-second narrated walkthrough of the monitored payment and the held transfer.](docs/media/walkthrough-poster.jpg)](https://shreybansal365.github.io/riskweave-ai/walkthrough.html)
 
-The walkthrough follows both payments from sign-in to decision. English captions and a [text transcript](media/transcript.md) are available.
+Follow the cursor from the **₹750 payment** at 0:07 to the **₹4,200 transfer** at 0:28. At 0:41, the timeline shows the failed sign-in check. At 0:56, the score breakdown shows where the extra points came from. Turn on English captions or [read the transcript](media/transcript.md).
 
 ### The analyst’s view on a phone
 
@@ -60,9 +60,9 @@ Python rules identify specific events, such as a failed authentication check. An
 
 | What was tested | Result in the verified build |
 | --- | --- |
-| Backend scoring, database writes and case history | 145 tests passed with PostgreSQL |
+| Backend scoring, database writes and case history | 148 tests passed with PostgreSQL |
 | Frontend components, application behaviour and build configuration | 57 tests passed |
-| Browser workflows | 111 checks passed across Chromium, Firefox and WebKit |
+| Browser workflows | 114 checks passed across Chromium, Firefox and WebKit |
 
 ## Evaluation
 

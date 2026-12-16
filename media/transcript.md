@@ -1,13 +1,37 @@
 # RiskWeave AI walkthrough
 
-**0:00** Two bank transfers look unusual. One goes through and one is held. What makes the difference?
+**0:00** Both payments start with a sign-in from a new device.
 
-**0:07** In the first case, a customer signs in on a new phone and sends seven hundred and fifty rupees to a familiar payee.
+**0:03** So why does RiskWeave hold just one of them?
 
-**0:16** The payment fits the customer’s history. The score is twenty-three, and the transfer goes through under monitoring.
+**0:06** Let’s start with the payment for ₹750.
 
-**0:23** In the second case, a failed sign-in challenge precedes a transfer of four thousand two hundred rupees to a new payee.
+**0:10** The customer’s on a new phone, but they’ve paid this person before.
 
-**0:32** Three evidence pairs add eighteen points. The score reaches eighty-nine, and the transfer is held for review.
+**0:14** The amount looks familiar, too.
 
-**0:40** Open either case to follow the evidence yourself.
+**0:16** And here on the timeline, the customer passed the sign-in check.
+
+**0:21** The risk score is 23. The transfer goes through under monitoring.
+
+**0:26** Now look at the second case.
+
+**0:28** ₹4,200, to someone the customer has never paid before.
+
+**0:33** That’s at least five times their median payment.
+
+**0:36** What raised the alarm? Let’s open the failed authentication check.
+
+**0:41** At 2:38 p.m., a sign-in check failed.
+
+**0:44** Just twenty-two minutes later, the transfer began.
+
+**0:48** That failed check, paired with the unusually large amount, adds six points.
+
+**0:53** Together, all three pairs add eighteen.
+
+**0:56** That brings the score to 89 out of 100.
+
+**1:00** RiskWeave holds the transfer and opens a critical incident.
+
+**1:05** Open either case to trace the decision yourself.
